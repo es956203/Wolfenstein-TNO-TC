@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>繁中翻譯編輯器</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--fg:#1d1d1f;--mut:#6b6b70;--line:#e2e2de;--acc:#2f6fdf;--accfg:#fff;--warn:#b25b00;--warnbg:#fff1df;--err:#c62828;--errbg:#fde7e7;--ok:#2e7d32;--okbg:#e6f4e7;--code:#7a3fc4;--codebg:#f1e9fc;--edit:#fff8d6;--sp:#5b6b7f;--spbg:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#18181a;--card:#222225;--fg:#ececee;--mut:#9a9aa2;--line:#35353a;--acc:#6b9bff;--accfg:#0d1020;--warn:#ffb35c;--warnbg:#3a2a14;--err:#ff7b7b;--errbg:#3c1d1d;--ok:#7fd483;--okbg:#1d3320;--code:#c9a6ff;--codebg:#2e2440;--edit:#3a3520;--sp:#a9b6c8;--spbg:#262c35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+header h1{font-size:16px;margin:0 8px 0 0;white-space:nowrap}
+input[type=search],select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=search]{flex:1 1 220px;min-width:160px}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+button.link{border:none;background:none;padding:0 4px;color:var(--acc);font-size:12px}
+label.chk{display:flex;gap:4px;align-items:center;color:var(--mut);white-space:nowrap;font-size:14px}
+.stats{color:var(--mut);font-size:13px;white-space:nowrap}
+#saveState{font-size:13px;white-space:nowrap;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+#saveState.pending{background:var(--edit);color:var(--warn)}
+#saveState.fail{background:var(--errbg);color:var(--err)}
+.bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;color:var(--mut);font-size:13px}
+.bar2 .sp{flex:1}
+main{padding:0 16px 40px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px 12px}
+.card.edited{box-shadow:inset 4px 0 0 var(--warn)}
+.card.spoken{background:var(--spbg)}
+.head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.key{font:12px/1.4 Consolas,monospace;color:var(--mut);cursor:pointer;word-break:break-all}
+.key:hover{color:var(--acc)}
+.b{font-size:12px;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.b.err{background:var(--errbg);color:var(--err)}
+.b.warn{background:var(--warnbg);color:var(--warn)}
+.b.edit{background:var(--edit);color:var(--warn)}
+.b.sp{background:var(--card);color:var(--sp);border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.lab{font-size:11px;color:var(--mut);margin-bottom:2px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;min-height:22px}
+.txt{white-space:pre-wrap;word-break:break-word;font-size:14px;padding:6px 8px;border-radius:6px;background:var(--bg);min-height:2.2em}
+textarea{width:100%;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);resize:vertical;min-height:2.4em;overflow:hidden}
+textarea[readonly]{background:var(--bg);color:var(--mut)}
+textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+mark.c{background:var(--codebg);color:var(--code);border-radius:3px;padding:0 1px;font-family:Consolas,monospace;font-size:.9em}
+mark.t{background:transparent;color:var(--mut);font-family:Consolas,monospace;font-size:.85em}
+.hint{font-size:12px;color:var(--warn);margin-top:4px}
+.issue{font-size:12px;color:var(--err);margin-top:4px}
+.spnote{font-size:12px;color:var(--sp);margin-top:4px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:16px 0}
+.empty{text-align:center;color:var(--mut);padding:60px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+.help{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>繁中翻譯編輯器</h1>
+  <input type="search" id="q" placeholder="搜尋鍵名、英文或繁中…">
+  <select id="filter">
+    <option value="all">全部</option>
+    <option value="problem">所有問題</option>
+    <option value="code">代碼不一致</option>
+    <option value="time">時間標記錯誤</option>
+    <option value="untr">未翻譯（同英文）</option>
+    <option value="hint">疑似簡體字／誤轉</option>
+    <option value="spoken">語音稿已翻譯（不建議）</option>
+    <option value="missing">缺少條目</option>
+    <option value="edited">這次修改過的</option>
+  </select>
+  <label class="chk" title="鍵名結尾是 _spoken 的語音稿，不建議翻譯"><input type="checkbox" id="showSp"> 顯示語音稿</label>
+  <span class="stats" id="stats"></span>
+  <span id="saveState">已儲存</span>
+</header>
+<div class="bar2">
+  <span>修改會自動儲存。改完回到「繁中補丁工具」視窗按「② 套用到遊戲」。</span><span class="sp"></span>
+  <button id="helpBtn">說明</button>
+</div>
+<main>
+  <div class="help" id="help" hidden>
+    ・直接在右邊「繁中」欄修改，停手約 1 秒就會自動存檔（右上角會顯示「已儲存」）。<br>
+    ・編輯時請保持「繁中補丁工具」視窗開著；如果關掉了，修改會先暫存在瀏覽器，重新開工具後會自動補存。<br>
+    ・紫色的 <mark class="c">[ger]</mark> <mark class="c">^8</mark> <mark class="c">&lt;JOY1&gt;</mark> <mark class="c">%d</mark> 是遊戲代碼，繁中裡要保留一樣的代碼。灰色的 <mark class="t">[1.85]</mark> 是字幕時間（秒），要由小到大。<br>
+    ・換行直接按 Enter。<br>
+    ・<b>語音稿</b>（鍵名結尾是 _spoken）不建議翻譯，請保持英文原文。預設會隱藏，勾選「顯示語音稿」才會出現，而且需要按「仍要修改」才能編輯。<br>
+    ・點一下鍵名可以複製。
+  </div>
+  <div id="list"></div>
+  <div class="pager">
+    <button id="prev">上一頁</button><span id="pinfo" class="stats"></span><button id="next">下一頁</button>
+  </div>
+</main>
+<div id="toast"></div>
+<script>
+const RAW = /*__DATA__*/[];
+const STORE = "wolf_tc_editor_v2";
+const PAGE = 40;
+// rows: {k, en, orig (null if missing in file), hint, tc, sp}
+const rows = RAW.map(r => ({k: r[0], en: r[1], orig: r[2], hint: r[3], tc: r[2], sp: r[0].endsWith("_spoken")}));
+const byKey = new Map(rows.map(r => [r.k, r]));
+const unlocked = new Set();
+
+const codeRe = /\[(?!\d+(?:\.\d+)?\])[^\[\]]{1,12}\]|\^\d|<[A-Z][A-Z0-9_]*>|%%|%[-+0#]*\d*(?:\.\d+)?[dsifuxc]|\{\d+\}/g;
+const timeRe = /\[(\d+(?:\.\d+)?)\]/g;
+const codes = s => (s.match(codeRe) || []).slice().sort();
+function untranslatable(s){ const u = s.replace(/\[[^\]]*\]/g, "").trim(); return u.length < 4 || /^[A-Z0-9 _\-().+\/]+$/.test(u); }
+function check(r){
+  const out = [];
+  if (r.tc === null) { out.push(["missing", "缺少條目（打包時用英文代替）"]); return out; }
+  if (r.sp) { if (r.tc !== r.en) out.push(["spoken", "語音稿已翻譯（不建議）"]); return out; }
+  const a = codes(r.en), b = codes(r.tc);
+  if (a.join("\u0001") !== b.join("\u0001")) {
+    const miss = a.slice(); b.forEach(x => { const i = miss.indexOf(x); if (i >= 0) miss.splice(i, 1); });
+    const extra = b.slice(); a.forEach(x => { const i = extra.indexOf(x); if (i >= 0) extra.splice(i, 1); });
+    out.push(["code", "代碼不一致：" + (miss.length ? "缺少 " + miss.join(" ") + " " : "") + (extra.length ? "多出 " + extra.join(" ") : "")]);
+  }
+  let last = -1, bad = false; for (const m of r.tc.matchAll(timeRe)) { const v = parseFloat(m[1]); if (v < last) bad = true; last = v; }
+  if (bad) out.push(["time", "字幕時間標記沒有由小到大"]);
+  if (r.tc === r.en && /[A-Za-z]{3,}/.test(r.en) && !untranslatable(r.en)) out.push(["untr", "未翻譯（和英文相同）"]);
+  return out;
+}
+
+// ---- edits not yet confirmed saved (kept in the browser as a safety net) ----
+let edits = {};
+try { edits = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { edits = {}; }
+for (const k of Object.keys(edits)) {
+  const r = byKey.get(k), e = edits[k];
+  if (!r || r.orig === e.value || r.orig !== e.base) { delete edits[k]; continue; }
+  r.tc = e.value;
+}
+let sessionEdited = new Set(Object.keys(edits));
+function persist(){ try { localStorage.setItem(STORE, JSON.stringify(edits)); } catch (e) {} }
+function setTc(r, v){
+  r.tc = v;
+  if (v === r.orig) delete edits[r.k]; else edits[r.k] = {base: r.orig, value: v};
+  sessionEdited.add(r.k);
+  persist(); updateStats(); scheduleSave();
+}
+
+// ---- auto save to the tool ----
+const escLang = s => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r/g, "").replace(/\n/g, "\\n").replace(/\t/g, "\\t");
+function buildLang(){
+  let out = "﻿// string table\r\n//\r\n\r\n{\r\n";
+  for (const r of rows) if (r.tc !== null && !(r.orig === null && r.tc === "")) out += '\t"' + r.k + '"\t"' + escLang(r.tc) + '"\r\n';
+  return out + "}\r\n";
+}
+let saveTimer = null, saving = false, again = false;
+function setState(cls, text){ const s = $("saveState"); s.className = cls; s.textContent = text; }
+function scheduleSave(){ setState("pending", "未儲存…"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 1000); }
+async function save(){
+  if (saving) { again = true; return; }
+  if (!Object.keys(edits).length) { setState("", "已儲存"); return; }
+  saving = true; setState("pending", "儲存中…");
+  const snapshot = new Map(rows.map(r => [r.k, r.tc]));
+  try {
+    const res = await fetch("/save", {method: "POST", headers: {"Content-Type": "text/plain; charset=utf-8"}, body: buildLang()});
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.msg || "儲存失敗");
+    for (const r of rows) { const v = snapshot.get(r.k); r.orig = v; if (edits[r.k] && edits[r.k].value === v) delete edits[r.k]; }
+    persist();
+    refreshers.forEach(f => f());
+    setState(Object.keys(edits).length ? "pending" : "", Object.keys(edits).length ? "未儲存…" : "已儲存 " + new Date().toLocaleTimeString());
+  } catch (e) {
+    setState("fail", "無法儲存");
+    toast(e instanceof TypeError ? "無法儲存：請確認「繁中補丁工具」視窗還開著。修改已暫存在瀏覽器，工具重新開啟後會自動存檔。" : String(e.message || e));
+  }
+  saving = false;
+  if (again) { again = false; save(); }
+}
+setInterval(() => { if (Object.keys(edits).length && !saving && $("saveState").className === "fail") save(); }, 10000);
+
+// ---- rendering ----
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hl(s){
+  return esc(s).replace(/\[\d+(?:\.\d+)?\]/g, m => '<mark class="t">' + m + '</mark>')
+    .replace(/\[(?!\d+(?:\.\d+)?\])[^\[\]&]{1,12}\]|\^\d|&lt;[A-Z][A-Z0-9_]*&gt;|%%|%[-+0#]*\d*(?:\.\d+)?[dsifuxc]|\{\d+\}/g, m => '<mark class="c">' + m + '</mark>');
+}
+let page = 0, view = [], refreshers = [];
+function matches(r, q, f){
+  if (r.sp && !$("showSp").checked && f !== "spoken" && f !== "edited") return false;
+  if (q) { const t = (r.k + "\n" + r.en + "\n" + (r.tc || "")).toLowerCase(); if (!t.includes(q)) return false; }
+  if (f === "all") return true;
+  if (f === "edited") return sessionEdited.has(r.k);
+  if (f === "hint") return !!r.hint;
+  const iss = check(r);
+  if (f === "problem") return iss.length > 0 || !!r.hint;
+  return iss.some(i => i[0] === f);
+}
+function refilter(keepPage){
+  const q = $("q").value.trim().toLowerCase(), f = $("filter").value;
+  view = rows.filter(r => matches(r, q, f));
+  if (!keepPage) page = 0;
+  page = Math.min(page, Math.max(0, Math.ceil(view.length / PAGE) - 1));
+  render();
+}
+function badges(r){
+  let h = "";
+  if (r.sp) h += '<span class="b sp">語音稿・不建議翻譯</span>';
+  if (sessionEdited.has(r.k) && r.tc !== r.orig) h += '<span class="b edit">未儲存</span>';
+  for (const [t, m] of check(r)) h += '<span class="b ' + (t === "code" || t === "time" ? "err" : "warn") + '">' + esc(m.split("：")[0].replace(/（.*）/, "")) + '</span>';
+  if (r.hint) h += '<span class="b warn">疑似簡體／誤轉</span>';
+  return h;
+}
+function issuesHtml(r){
+  return check(r).filter(i => i[0] === "code" || i[0] === "time").map(i => '<div class="issue">⚠ ' + esc(i[1]) + '</div>').join("");
+}
+function render(){
+  const list = $("list"); list.innerHTML = ""; refreshers = [];
+  const slice = view.slice(page * PAGE, page * PAGE + PAGE);
+  if (!slice.length) list.innerHTML = '<div class="empty">沒有符合的條目</div>';
+  for (const r of slice) {
+    const c = document.createElement("div");
+    c.className = "card" + (r.sp ? " spoken" : "");
+    const locked = r.sp && !unlocked.has(r.k);
+    c.innerHTML =
+      '<div class="head"><span class="key" title="點一下複製鍵名">' + esc(r.k) + '</span><span class="bd">' + badges(r) + '</span></div>' +
+      '<div class="cols">' +
+        '<div><div class="lab">ENGLISH</div><div class="txt">' + hl(r.en) + '</div></div>' +
+        '<div><div class="lab">繁中' +
+          (locked ? '<button class="link unlock">仍要修改</button>' : '') +
+          (r.sp && r.tc !== null && r.tc !== r.en ? '<button class="link revert">改回英文原文</button>' : '') +
+        '</div><textarea spellcheck="false"' + (locked ? " readonly" : "") + '></textarea><div class="iss">' + issuesHtml(r) + '</div>' +
+        (r.sp ? '<div class="spnote">語音稿（_spoken）不建議翻譯，請保持英文原文。</div>' : "") +
+        (r.hint ? '<div class="hint">' + esc(r.hint) + '</div>' : "") + '</div>' +
+      '</div>';
+    const ta = c.querySelector("textarea");
+    ta.value = r.tc === null ? "" : r.tc;
+    if (r.tc === null) ta.placeholder = "（缺少，打包時會顯示英文）";
+    const refresh = () => {
+      fit(ta);
+      c.querySelector(".bd").innerHTML = badges(r);
+      c.querySelector(".iss").innerHTML = issuesHtml(r);
+    };
+    refreshers.push(() => { c.querySelector(".bd").innerHTML = badges(r); });
+    ta.addEventListener("input", () => { setTc(r, ta.value); refresh(); });
+    const ub = c.querySelector(".unlock");
+    if (ub) ub.addEventListener("click", () => {
+      if (!confirm("這是語音稿（_spoken），不建議翻譯，建議保持英文原文。\n\n確定仍要修改嗎？")) return;
+      unlocked.add(r.k); ta.readOnly = false; ub.remove(); ta.focus();
+    });
+    const rb = c.querySelector(".revert");
+    if (rb) rb.addEventListener("click", () => { ta.value = r.en; setTc(r, r.en); rb.remove(); refresh(); });
+    c.querySelector(".key").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(r.k); toast("已複製 " + r.k); });
+    list.appendChild(c);
+    requestAnimationFrame(() => fit(ta));
+  }
+  const pages = Math.max(1, Math.ceil(view.length / PAGE));
+  $("pinfo").textContent = "第 " + (page + 1) + " / " + pages + " 頁（" + view.length + " 條）";
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+  updateStats();
+}
+function fit(ta){ ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+function updateStats(){
+  const sp = rows.filter(r => r.sp).length;
+  $("stats").textContent = "共 " + rows.length + " 條（語音稿 " + sp + " 條" + ($("showSp").checked ? "" : "已隱藏") + "）";
+}
+let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 4000); }
+
+// ---- events ----
+let qt; $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => refilter(false), 200); });
+$("filter").addEventListener("change", () => refilter(false));
+$("showSp").addEventListener("change", () => {
+  if ($("showSp").checked) toast("語音稿（_spoken）不建議翻譯，請保持英文原文。");
+  refilter(false);
+});
+$("prev").addEventListener("click", () => { page--; render(); scrollTo(0, 0); });
+$("next").addEventListener("click", () => { page++; render(); scrollTo(0, 0); });
+$("helpBtn").addEventListener("click", () => { $("help").hidden = !$("help").hidden; });
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); clearTimeout(saveTimer); save(); } });
+window.addEventListener("beforeunload", e => { if (Object.keys(edits).length) { e.preventDefault(); e.returnValue = ""; } });
+
+refilter(false);
+if (Object.keys(edits).length) { toast("找到 " + Object.keys(edits).length + " 筆上次未存檔的修改，正在補存…"); save(); }
+</script>
+</body>
+</html>

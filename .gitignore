@@ -1,0 +1,8 @@
+﻿# 工具執行時自動產生的檔案
+TC_Patch_Tool/資料/輸出/
+TC_Patch_Tool/資料/備份/
+TC_Patch_Tool/資料/設定.txt
+TC_Patch_Tool/資料/字型預覽.png
+TC_Patch_Tool/資料/檢查報告.txt
+# 玩家安裝包請放在 GitHub Releases
+*.zip

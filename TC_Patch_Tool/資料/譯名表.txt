@@ -1,0 +1,113 @@
+德軍總部：新秩序　譯名表
+※ 內含劇情相關名詞，未破關前請斟酌閱讀
+※ 修改翻譯時請以本表為準；新增或更改譯名時，也請一併更新本表
+==================================================
+
+【主角與夥伴】
+  B.J. Blazkowicz / William Joseph Blazkowicz   B.J.·布拉茲柯維克 / 威廉·約瑟夫·布拉茲柯維克
+  Blazko（暱稱）                                 布拉茲柯
+  Captain（B.J. 的軍階）                         上尉（不用「機長」）
+  Anya Oliwa                                    安雅·奧利瓦
+  Roman / Olenka Targonski（安雅的祖父母）        羅曼 / 奧倫卡·塔爾貢斯基
+  Fergus Reid                                   弗格斯·里德
+  Probst Wyatt III                              普羅布斯特·懷亞特三世（一般稱「懷亞特」）
+  Caroline Becker                               卡羅琳·貝克爾
+  Set Roth                                      塞特·羅斯
+  Max Hass                                      馬克斯·哈斯
+  Klaus Kreutz                                  克勞斯·克羅伊茨
+  Bombate                                       邦巴特
+  Tekla                                         特克拉
+  J                                             J（保留原文）
+  Bobby Bram                                    鮑比·布拉姆
+  Ramona                                        拉摩娜
+  Mika                                          米卡
+
+【敵方人物】
+  Deathshead / General Deathshead               死亡之首 / 死亡之首將軍
+  General Wilhelm Strasse                       威廉·施特拉瑟將軍
+  Frau Engel / Irene Engel                      恩格爾夫人 / 艾琳·恩格爾
+  Bubi                                          小寶貝
+  Obersturmbannführer（恩格爾的黨衛軍軍銜）     中校；稱呼時用「中校閣下」（與《舊血脈》一致）
+  Oberstgruppenführer（施特拉瑟的軍銜）         上將
+  Blondie                                       金髮仔
+  Head Wound / Broken Feet（士兵綽號）           頭傷 /「斷腳」
+  Hans Grösse                                   漢斯·格羅瑟（與《舊血脈》一致）
+  The Knife（貝利察的守衛）                      「刀鋒」
+  Chief Research Scientist                      首席研究科學家
+  Keller                                        凱勒
+  Benno Pohl                                    本諾·波爾
+  Herr Faust                                    浮士德先生
+  Hans Armstark                                 漢斯·阿姆施塔克
+
+【組織】
+  Kreisau Circle / Kreisau                      克萊紹小組 / 克萊紹（抵抗組織）
+  Da'at Yichud                                  達特·伊希德
+  Secret Police                                 秘密警察
+  OSA                                           秘密行動局
+  Wehrmacht                                     國防軍
+  Project Whisper                               耳語計畫
+
+【地點】
+  Deathshead's compound                         死亡之首基地（不用「營地」）
+  Castle Wolfenstein                            狼堡（與《舊血脈》一致）
+  bunker（海灘懸崖上的）                         碉堡；空襲時躲的 bunker 譯「防空洞」
+  Set's safe keep（達特·伊希德的）               藏庫 / 水下藏庫
+  secret vault                                  秘密金庫
+  Hotel Gleichmut                               格萊希穆特飯店
+  Camp Belica                                   貝利察集中營
+  Eisenwald Prison                              艾森瓦爾德監獄
+  London Nautica                                倫敦諾蒂卡大廈
+  Gibraltar Bridge                              直布羅陀大橋
+  Lunar base / the Moon                         月球基地 / 月球
+  Eva's Hammer                                  伊娃之錘號
+  Annexed Croatia                               被吞併的克羅埃西亞
+
+【呼號】
+  Condor（例：Condor Nine）                       禿鷹（禿鷹九號）
+  Vulture（例：Vulture Four）                     禿鷲（禿鷲四號）
+  Shimshon                                      希姆松
+
+【敵人與機械】
+  Supersoldaten                                 超級士兵
+  Panzerhund                                    裝甲獵犬
+  Kampfhund                                     戰鬥犬
+  stomper（海灘上的巨型步行機）                  踩踏者
+  U-boat                                        U型潛艇（「U」和「型」之間不空格）
+  Spindly Torque                                纖細扭矩
+
+【武器】
+  Laserkraftwerk / LKW                          雷射動力槍
+  Handgun                                       手槍
+  Assault rifle                                 突擊步槍
+  AR Marksman / Marksman rifle                  突擊步槍射手型 / 射手步槍
+  Shotgun                                       霰彈槍
+  SMG                                           衝鋒槍
+
+【遊戲用語】
+  Perk 技能　Takedown 處決　Lean 探身　Journal 日誌　Stealth 潛行　Dual-wield 雙持武器
+  Overcharge 生命值過量充能　Silencer 消音器　Commander 指揮官
+  Enigma codes 恩尼格瑪密碼　Bonus modes 附加模式（999／輕鬆漫步／硬派／鐵人）
+  Hotwire 接線（教學標題「接線啟動」；對白「把線路接通」）　Shrapnel shells 破片彈
+  Private（軍階）二等兵　Wing Commander 聯隊長　welder 焊機 / welding equipment 焊接設備
+  Die Käfer 「甲殼蟲」樂團
+  收集品：Gold 黃金物品　Letter 信件　Records 唱片　Concept art 概念圖
+  難度：爸爸，我能玩這個嗎？／別傷害我。／放馬過來！／我是死亡化身！／極難
+
+【與《德軍總部：舊血脈》譯法不同之處】
+  兩作分開翻譯，下列用語目前不一致，日後如要統一可參考：
+  　　　　　　　新秩序　　　　　　　　舊血脈
+  OSA          秘密行動局　　　　　　O.S.A.（保留原文）
+  Takedown     處決　　　　　　　　　近身終結
+  Overcharge   生命值過量充能　　　　超充
+  Silencer     消音器　　　　　　　　滅音器
+  ※ 人名、死亡之首、施特拉瑟、克萊紹、裝甲獵犬、超級士兵、戰鬥犬、上尉、極難兩作一致
+
+【其他慣例】
+  ・引號用「」，內層用『』；刪節號用「……」；破折號用「——」
+  ・使用台灣用語：儲存、載入、設定、預設、選單、資料夾、螢幕、滑鼠、影片、訊息、品質
+  ・德語台詞（[ger] 開頭）照樣翻成中文
+  ・對白裡用口語「打開」，系統廣播、介面才用「開啟」
+  ・news 譯「消息」（好消息、消息人士），「訊息」只用於系統提示或無線電訊號
+  ・同一句英文喊話（敵兵台詞）一律用同一種譯法
+  ・鍵盤按鍵：空白鍵、上／下／左／右方向鍵、小鍵盤 ＿；ENTER、ESC、TAB 等保留英文
+  ・_spoken 語音稿保持英文
